@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r=2+\\sqrt{2}$ and $s=\\sqrt{2}$.",
+      "id": "real-constants",
+      "lean_fragment": "noncomputable def kimb341249R : ℝ := 2 + Real.sqrt 2\n\nnoncomputable def kimb341249S : ℝ := Real.sqrt 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, define\n$$\na(n)=\\left\\lfloor r\\left\\lfloor sn\\right\\rfloor\\right\\rfloor.\n$$",
+      "id": "nested-floor-definition",
+      "lean_fragment": "noncomputable def kimb341249A (n : ℕ) : ℤ :=\n  ⌊kimb341249R * (⌊kimb341249S * (n : ℝ)⌋ : ℝ)⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the following holds for every positive integer $n$.",
+      "id": "positive-index-quantifier",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n1<rsn-a(n)<2\n$$",
+      "id": "strict-two-sided-bound",
+      "lean_fragment": "1 < kimb341249R * kimb341249S * (n : ℝ) - (kimb341249A n : ℝ) ∧\n      kimb341249R * kimb341249S * (n : ℝ) - (kimb341249A n : ℝ) < 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both floor operations give integers. The inner floor is viewed as a real number in the outer product, and $a(n)$ is viewed as a real number when computing the error.",
+      "id": "integer-floors-real-products",
+      "lean_fragment": "noncomputable def kimb341249A (n : ℕ) : ℤ :=\n  ⌊kimb341249R * (⌊kimb341249S * (n : ℝ)⌋ : ℝ)⌋\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    1 < kimb341249R * kimb341249S * (n : ℝ) - (kimb341249A n : ℝ) ∧\n      kimb341249R * kimb341249S * (n : ℝ) - (kimb341249A n : ℝ) < 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4c338f922fecdd504fca395c6eb3e226c546f0f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target specifies the real constants, the two integer floors, the positive-index guard and the conjunction of both strict inequalities.",
+      "credit": "Clark Kimberling stated the conjecture in OEIS A341249. TrureTuring later gave a formal refutation of the whole conjecture at the second term.",
+      "motivation": "The OEIS conjecture asks whether the error from successive floor operations stays strictly between one and two over all positive indices.",
+      "statement": "Let $r=2+\\sqrt{2}$ and $s=\\sqrt{2}$. For each positive integer $n$, define\n$$\na(n)=\\left\\lfloor r\\left\\lfloor sn\\right\\rfloor\\right\\rfloor.\n$$\nDetermine whether the following holds for every positive integer $n$.\n$$\n1<rsn-a(n)<2\n$$",
+      "title": "Kimberling’s nested-floor bound conjecture for OEIS A341249"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标明确给出两个实常数、两层整数取整和正整数下标限制，并保留两侧严格不等式的合取。",
+      "credit": "Clark Kimberling 在 OEIS A341249 中提出原猜想。TrureTuring 后续给出形式化反例，用第二项否证整个全称猜想。",
+      "motivation": "OEIS A341249 询问两次向下取整产生的误差是否对每个正整数下标都严格介于一和二之间。",
+      "statement": "令 $r=2+\\sqrt{2}$、$s=\\sqrt{2}$。对每个正整数 $n$，定义\n$$\na(n)=\\left\\lfloor r\\left\\lfloor sn\\right\\rfloor\\right\\rfloor.\n$$\n判断下式是否对每个正整数 $n$ 成立。\n$$\n1<rsn-a(n)<2\n$$",
+      "title": "Kimberling 关于 OEIS A341249 的嵌套取整界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142049-F093-kimberling-a341249-nested-floor-bound",
+  "review_scope": {
+    "boundary_cases": "Index one is included and zero is excluded. Strict inequality requires excluding errors equal to either endpoint.",
+    "correspondence": {
+      "conclusion": "The target requires both strict inequalities for the same real error at each positive index. It states the conjecture itself.",
+      "correspondence": "Unfolding the four local definitions aligns the frozen proposition with the source formula, the positive-index quantifier and the two comparisons.",
+      "definitions": "The two real square-root constants and the integer-valued nested-floor sequence agree with NAME. The cast of each floor result into the relevant real operation is explicit.",
+      "hypotheses": "The positive index in COMMENTS is encoded by the natural-number guard one less than or equal to n. This is the sole restriction on the index.",
+      "reviewer": "site-review-zGMTfuPPseCepNXaRBYDSSHLFOk_qN7Ly9UdgCgQYHQ",
+      "scope": "The target is the full conjecture in A341249 COMMENTS. The archive’s follow-up questions about other bounds, the gap, the failure criterion and infinite families are separate.",
+      "source_statement": "OEIS A341249 gives the nested-floor formula and constants in NAME, the index convention in OFFSET, and one strict chained inequality for all positive indices in COMMENTS."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.Real.Sqrt and uses standard integer-floor and coercion notation. The prior refutation belongs to a separate pinned module.",
+    "domains": "The index is natural under a positivity guard, the floor values are integers, and the constants, products, difference and comparisons are real.",
+    "nonvacuity": "Positive indices exist, including the second index used by the later refutation. All operations in the target are defined at each such index.",
+    "preparer": "site-publication-b4c338f922fecdd504fca395c6eb3e226c546f0f",
+    "reviewer": "site-review-zGMTfuPPseCepNXaRBYDSSHLFOk_qN7Ly9UdgCgQYHQ",
+    "source_sha256": "182857e3ae34ed85f1392d9cecc385fadd7fb6b9c50f02082094e8216e8d964a",
+    "target_digest": "a916377590ed4c0eaa38daab96207e1c5754cffd8d3abf9d63b3334a0bb87b8a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A341249, revision 10, COMMENTS, the conjecture beginning “1 < r*s*n - a(n) < 2 for n >= 1.” The sequence title gives the nested floors and OFFSET gives 1,1.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring team formally refuted the full conjecture. Its fixed theorem uses $n=2$, where $a(2)=6$ and the error exceeds $2$.",
+    "revision": "b4c338f922fecdd504fca395c6eb3e226c546f0f",
+    "sha256": "182857e3ae34ed85f1392d9cecc385fadd7fb6b9c50f02082094e8216e8d964a"
+  },
+  "source_digest": "182857e3ae34ed85f1392d9cecc385fadd7fb6b9c50f02082094e8216e8d964a",
+  "sources": {
+    "README.md": {
+      "sha256": "182857e3ae34ed85f1392d9cecc385fadd7fb6b9c50f02082094e8216e8d964a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Sqrt\n\nnoncomputable def kimb341249R : ℝ := 2 + Real.sqrt 2\n\nnoncomputable def kimb341249S : ℝ := Real.sqrt 2\n\nnoncomputable def kimb341249A (n : ℕ) : ℤ :=\n  ⌊kimb341249R * (⌊kimb341249S * (n : ℝ)⌋ : ℝ)⌋\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    1 < kimb341249R * kimb341249S * (n : ℝ) - (kimb341249A n : ℝ) ∧\n      kimb341249R * kimb341249S * (n : ℝ) - (kimb341249A n : ℝ) < 2\n",
+    "state": "preparing",
+    "target_digest": "a916377590ed4c0eaa38daab96207e1c5754cffd8d3abf9d63b3334a0bb87b8a"
+  },
+  "target_id": "proposition"
+}
