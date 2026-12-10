@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constants have the same values at n equal to one as at every larger index. The index zero is excluded by the later guard.",
+      "clause": "real-constants",
+      "conclusion": "Both closed definitions are substituted in the nested floor and in the unfloored product r times s times n that occurs in the error.",
+      "definitions": "The NAME line gives r as two plus the square root of two, and s as the square root of two. The two Lean real definitions preserve those distinct values.",
+      "dependencies": "Both constant definitions use Mathlib Real.sqrt, the nonnegative real square root.",
+      "hypotheses": "The radicand is the fixed real number two. The source requires no auxiliary positivity assumption on the constants.",
+      "nonvacuity": "Both constants are given by explicit real expressions, so no existential choice could make the target vacuous.",
+      "quantifiers": "The same two fixed real constants occur at every positive index. There is no quantification over either constant.",
+      "scope_and_credit": "These are Kimberling’s constants from A341249 NAME. The later TrureTuring refutation keeps these constants unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the rule applies without a separate case. The value at zero has no bearing on the requested bound.",
+      "clause": "nested-floor-definition",
+      "conclusion": "The helper defines the single integer subtracted in the bound. Its formula preserves the nesting and the order of both floor operations.",
+      "definitions": "The inner floor is applied to s times the index. After coercion to a real it is multiplied by r and the outer floor gives the integer a(n).",
+      "dependencies": "The definition uses standard integer-valued floor on real inputs and standard natural-to-real and integer-to-real coercions.",
+      "hypotheses": "The source statement indexes the sequence by positive integers. The dependent bound imposes the same positivity condition in Lean.",
+      "nonvacuity": "This is an explicit formula for each allowed index. It leaves no choice of a sequence or missing terms as extra premises.",
+      "quantifiers": "The sequence rule applies at each positive natural index. The Lean helper has an auxiliary value at zero, outside the conjecture.",
+      "scope_and_credit": "The nested definition comes from A341249 NAME. It uses r equal to two plus the square root of two, which distinguishes it from the linked A341239.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard includes one and all larger naturals. The auxiliary natural zero is outside the conclusion, and negative indices are outside the binder.",
+      "clause": "positive-index-quantifier",
+      "conclusion": "For each permitted n the implication requires both inequalities at that same n.",
+      "definitions": "Every positive integer is represented by a natural n meeting the guard. The real image of n is used in products, while its index remains natural.",
+      "dependencies": "This clause relies only on the standard order on natural numbers. It has no dependence on the finite OEIS table.",
+      "hypotheses": "The only guard on the bound is one less than or equal to n. There are no extra upper cutoffs, integrality hypotheses, or parameters.",
+      "nonvacuity": "The allowed domain contains one and two. In particular the later counterexample index two satisfies the stated guard.",
+      "quantifiers": "The source phrase for n greater than or equal to one is formalized by a universal natural-number binder with the guard one less than or equal to n.",
+      "scope_and_credit": "A341249 COMMENTS gives the positive-index restriction, and OFFSET gives 1,1. The later refutation instantiates the same universal quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at either numerical endpoint fails the conjecture. The quantifier starts at index one and does not include index zero.",
+      "clause": "strict-two-sided-bound",
+      "conclusion": "The chain means one is strictly less than the error and the error is strictly less than two. The Lean conjunction retains both strict comparisons.",
+      "definitions": "The shared error is the real product r times s times n minus the real coercion of the integer a(n).",
+      "dependencies": "The bound uses real multiplication, subtraction, order and casts. It makes no finite-data premise and does not import the prior solution.",
+      "hypotheses": "The guard is positivity of n, with the constants and sequence fixed by their definitions. Neither side of the bound is assumed as a hypothesis.",
+      "nonvacuity": "The error is explicitly defined on all allowed indices. The upper comparison occurs as a genuine conjunct and its failure at index two suffices to refute the target.",
+      "quantifiers": "Each of the two inequalities is evaluated for the same universally quantified positive index n.",
+      "scope_and_credit": "Kimberling’s COMMENTS gives the entire chain as one conjecture. TrureTuring’s later result refutes the universal conjunction via its upper comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both casts are defined even at zero, which is outside the bound. At the first positive index the same formulas and casts apply.",
+      "clause": "integer-floors-real-products",
+      "conclusion": "The error is real, so the target uses real subtraction and compares the resulting real against the strict endpoints one and two.",
+      "definitions": "Both floor results are integers. The inner floor is cast to the reals before multiplication by r, and the outer result is cast when computing the real difference.",
+      "dependencies": "The source floor convention is represented by Mathlib’s integer floor and the standard casts from naturals and integers to reals.",
+      "hypotheses": "The casts are standard embeddings and add no mathematical hypothesis beyond the positive-index guard already in the target.",
+      "nonvacuity": "Standard coercions exist at every index and introduce no feasibility assumptions that would restrict the universal proposition.",
+      "quantifiers": "Both coercions are part of the formula at every allowed natural index. They add no quantifiers or parameters to the conjecture.",
+      "scope_and_credit": "The explicit casts clarify Kimberling’s displayed floor formula in Lean. They neither change the conjecture nor assign its authorship to the later solver.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "608fd1a7da2c570ca20a944f3d5df62d941e9404d8ed21c9e5c4f7ff656aa667",
+  "repository": "lean4human/L4H-20261210-142049-F093-kimberling-a341249-nested-floor-bound",
+  "reviewer_operation": "site-review-zGMTfuPPseCepNXaRBYDSSHLFOk_qN7Ly9UdgCgQYHQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A341249 NAME gives both constants and the entire nested floor, OFFSET and COMMENTS fix the positive-index range, and the sole conjecture in COMMENTS is precisely the two strict comparisons of one common real error. These components all occur in the frozen README and Lean target. The archived data list contains the second term, while the explicit full refutation is credited to the later fixed TrureTuring theorem. The related archive questions and the distinct A341239 sequence do not form part of this target.",
+  "source_digest": "182857e3ae34ed85f1392d9cecc385fadd7fb6b9c50f02082094e8216e8d964a",
+  "target_id": "proposition"
+}

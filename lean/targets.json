@@ -24,6 +24,30 @@
           "value": "这条猜想询问，随着 $n$ 变化，两次向下取整造成的误差是否始终落在同一个长度为 $1$ 的区间内。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one is included and zero is excluded. Strict inequality requires excluding errors equal to either endpoint.",
+        "correspondence": {
+          "conclusion": "The target requires both strict inequalities for the same real error at each positive index. It states the conjecture itself.",
+          "correspondence": "Unfolding the four local definitions aligns the frozen proposition with the source formula, the positive-index quantifier and the two comparisons.",
+          "definitions": "The two real square-root constants and the integer-valued nested-floor sequence agree with NAME. The cast of each floor result into the relevant real operation is explicit.",
+          "hypotheses": "The positive index in COMMENTS is encoded by the natural-number guard one less than or equal to n. This is the sole restriction on the index.",
+          "reviewer": "site-review-zGMTfuPPseCepNXaRBYDSSHLFOk_qN7Ly9UdgCgQYHQ",
+          "scope": "The target is the full conjecture in A341249 COMMENTS. The archive’s follow-up questions about other bounds, the gap, the failure criterion and infinite families are separate.",
+          "source_statement": "OEIS A341249 gives the nested-floor formula and constants in NAME, the index convention in OFFSET, and one strict chained inequality for all positive indices in COMMENTS."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.Real.Sqrt and uses standard integer-floor and coercion notation. The prior refutation belongs to a separate pinned module.",
+        "domains": "The index is natural under a positivity guard, the floor values are integers, and the constants, products, difference and comparisons are real.",
+        "evidence": {
+          "audit_sha256": "a0dfa6e0a86e94bbb69eca3092d81f8cc14e2c48303fb2addc0f5b9d0f9a0ce7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "608fd1a7da2c570ca20a944f3d5df62d941e9404d8ed21c9e5c4f7ff656aa667"
+        },
+        "nonvacuity": "Positive indices exist, including the second index used by the later refutation. All operations in the target are defined at each such index.",
+        "preparer": "site-publication-b4c338f922fecdd504fca395c6eb3e226c546f0f",
+        "reviewer": "site-review-zGMTfuPPseCepNXaRBYDSSHLFOk_qN7Ly9UdgCgQYHQ",
+        "source_sha256": "182857e3ae34ed85f1392d9cecc385fadd7fb6b9c50f02082094e8216e8d964a",
+        "target_digest": "a916377590ed4c0eaa38daab96207e1c5754cffd8d3abf9d63b3334a0bb87b8a"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "b4c338f922fecdd504fca395c6eb3e226c546f0f",
         "sha256": "182857e3ae34ed85f1392d9cecc385fadd7fb6b9c50f02082094e8216e8d964a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a916377590ed4c0eaa38daab96207e1c5754cffd8d3abf9d63b3334a0bb87b8a"
     }
   }
